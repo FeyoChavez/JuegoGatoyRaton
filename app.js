@@ -14,10 +14,11 @@ let scores = {
 }
 
 // cargar puntuaciones desde almacenamiento local
-if(localStorage.getItem('ticTacToeStores')){
+if (localStorage.getItem('ticTacToeScores')) {
     scores = JSON.parse(localStorage.getItem('ticTacToeScores'))
     updateScoreBoard()
 }
+
 
 
 // condiciones de victoria
@@ -105,8 +106,9 @@ function resetGame(){
 
 // funcion para guardar puntuaciones en almacenamiento local
 function saveScores() {
-    localStorage.setItem('ticTacToeStores', JSON.stringify(scores))
+    localStorage.setItem('ticTacToeScores', JSON.stringify(scores))
 }
+
 
 playAgainBtn.addEventListener('click', playAgain) // btn play again funcional
 resetGameBtn.addEventListener('click', resetGame) // btn reset game funcional
