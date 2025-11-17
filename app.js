@@ -1,28 +1,26 @@
-const cells = document.querySelectorAll('.cell')
-const scoreXEle = document.querySelector('.scoreX')
-const scoreOEle = document.querySelector('.scoreO')
-const statusText = document.querySelector('.status')
-const playAgainBtn = document.querySelector('.play-again')
-const resetGameBtn = document.querySelector('.reset-game')
+const celdas = document.querySelectorAll('.celda')
+const marcadorXEle = document.querySelector('.marcadorX')
+const marcadorOEle = document.querySelector('.marcadorO')
+const estadoText = document.querySelector('.estado')
+const nuevaPartidaBtn = document.querySelector('.nueva-partida')
+const terminarPartidaBtn = document.querySelector('.terminar-partida')
 
 let tablero = Array(9).fill(null)
-let gameActive = true
-let currentPlayer = "X"
-let scores = {
+let juegoActivo = true
+let jugadorActual = "X"
+let puntos = {
     X:0,
     O:0
 }
 
 // cargar puntuaciones desde almacenamiento local
-if (localStorage.getItem('ticTacToeScores')) {
-    scores = JSON.parse(localStorage.getItem('ticTacToeScores'))
-    updateScoreBoard()
+if (localStorage.getItem('gatoRatonPuntos')) {
+    puntos = JSON.parse(localStorage.getItem('gatoRatonPuntos'))
+    actualizarMarcador()
 }
 
-
-
 // condiciones de victoria
-const winningCombinations = [
+const condicionVictoria = [
     [0,1,2],
     [3,4,5],
     [6,7,8],
@@ -34,86 +32,86 @@ const winningCombinations = [
 ]
 
 // funcion para habilitar clicks en las celdas
-function handleCellClick(e){
-    const cell = e.target
-    const index = cell.getAttribute('data-index')
+function habilitarCeldasClick(e){
+    const celda = e.target
+    const index = celda.getAttribute('data-index')
     console.log(index)
 
     // verificar si la celda esta seleccionada o el juego termino
-    if(tablero[index] || !gameActive) return;
+    if(tablero[index] || !juegoActivo) return;
 
     // actualizar la tabla y el UI
-    tablero[index] = currentPlayer
-    cell.textContent = currentPlayer
+    tablero[index] = jugadorActual
+    celda.textContent = jugadorActual
 
     //verificar victoria o empate
-    if(checkWin()){
-        statusText.textContent = `Player ${currentPlayer} wins!`
-        gameActive = false
-        scores[currentPlayer]++
-        updateScoreBoard()
-        saveScores()
+    if(verificarVictoria()){
+        estadoText.textContent = `¡El jugador ${jugadorActual} ha vencido epicamente!`
+        juegoActivo = false
+        puntos[jugadorActual]++
+        actualizarMarcador()
+        guardarPuntuaciones()
         return 
     } 
-    if(checkDraw()){
-        statusText.textContent = "It's a draw!"
-        gameActive = false
+    if(verificarEmpate()){
+        estadoText.textContent = "¡Ambos han empatado!"
+        juegoActivo = false
         return
     }
 
     //cambiar jugadores
-    currentPlayer = currentPlayer === "X" ? "O" : "X"
-    statusText.textContent = `Player ${currentPlayer}'s turn`
+    jugadorActual = jugadorActual === "X" ? "O" : "X"
+    estadoText.textContent = `Turno del jugador ${jugadorActual}`
 }
 
 // funcion jugar de nuevo
-function playAgain() {
+function nuevaPartida() {
     tablero.fill(null)
-    gameActive = true
-    currentPlayer = "X"
-    cells.forEach(cell=> (cell.textContent = ""))
-    statusText.textContent = `Player ${currentPlayer}'s turn`
+    juegoActivo = true
+    jugadorActual = "X"
+    celdas.forEach(celda=> (celda.textContent = ""))
+    estadoText.textContent = `Turno del jugador ${jugadorActual}`
 }
 
 //funcion verificar victoria
-function checkWin(){
-    return winningCombinations.some((combination)=>{
+function verificarVictoria(){
+    return condicionVictoria.some((combination)=>{
         return combination.every((index)=>{
-            return tablero[index] === currentPlayer;
+            return tablero[index] === jugadorActual;
         })
     })
 }
 
 // funcion para verificar empate
-function checkDraw(){
-    return tablero.every(cell => cell != null)
+function verificarEmpate(){
+    return tablero.every(celda => celda != null)
 }
 
 // funcion para actualizar marcador
-function updateScoreBoard(){
-    scoreXEle.textContent = scores.X
-    scoreOEle.textContent = scores.O
+function actualizarMarcador(){
+    marcadorXEle.textContent = puntos.X
+    marcadorOEle.textContent = puntos.O
 }
 
 // funcion para resetear juego y marcadores
-function resetGame(){
-    playAgain()
-    scores.X = 0
-    scores.O = 0
-    updateScoreBoard()
-    saveScores()
+function terminarPartida(){
+    nuevaPartida()
+    puntos.X = 0
+    puntos.O = 0
+    actualizarMarcador()
+    guardarPuntuaciones()
 }
 
 // funcion para guardar puntuaciones en almacenamiento local
-function saveScores() {
-    localStorage.setItem('ticTacToeScores', JSON.stringify(scores))
+function guardarPuntuaciones() {
+    localStorage.setItem('gatoRatonPuntos', JSON.stringify(puntos))
 }
 
 
-playAgainBtn.addEventListener('click', playAgain) // btn play again funcional
-resetGameBtn.addEventListener('click', resetGame) // btn reset game funcional
+nuevaPartidaBtn.addEventListener('click', nuevaPartida) // btn play again funcional
+terminarPartidaBtn.addEventListener('click', terminarPartida) // btn reset game funcional
 
-cells.forEach((cell)=>{
-    cell.addEventListener('click', handleCellClick)
+celdas.forEach((celda)=>{
+    celda.addEventListener('click', habilitarCeldasClick)
 })
 

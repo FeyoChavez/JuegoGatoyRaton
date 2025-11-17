@@ -42,7 +42,7 @@ body {
     box-shadow: 0 0 15px #0003;
 }
 
-.cell {
+.celda {
     background: #fff1;
     border: 2px solid #fff2;
     border-radius: 6px; /* antes 10px */
@@ -54,11 +54,11 @@ body {
     transition: 0.3s ease;
 }
 
-.cell:hover {
+.celda:hover {
     background: #fff2;
 }
 
-.status {
+.estado {
     text-align: center;
     margin-block: 8px; /* antes 20px */
     font-size: 0.9rem; /* antes 1.5rem */
